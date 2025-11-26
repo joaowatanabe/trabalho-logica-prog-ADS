@@ -259,409 +259,209 @@ function gerarPaginaWeb() {
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GarageX - Carros Cadastrados</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-main: #050816;
-      --bg-card: rgba(15, 23, 42, 0.95);
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.12);
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-      --border-soft: rgba(148, 163, 184, 0.35);
-      --radius-lg: 18px;
-      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
-      --blur: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at top left, #1d4ed8 0, transparent 55%),
-        radial-gradient(circle at bottom right, #06b6d4 0, transparent 55%),
-        radial-gradient(circle at top right, #4b5563 0, transparent 45%),
-        #020617;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .page {
-      max-width: 1120px;
-      margin: 32px auto 40px;
-      padding: 0 20px 40px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 26px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .brand-title {
-  font-size: 40px;
-  line-height: 1.05;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(120deg, #e5e7eb, #60a5fa, #22d3ee);
-  -webkit-background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 26px rgba(15, 23, 42, 0.8);
-}
-
-.brand-title span.logo-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 30% 30%, #e5e7eb 0, #3b82f6 45%, #0ea5e9 100%);
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
-}
-
-
-.brand-sub {
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--text-muted);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: linear-gradient(120deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-muted);
-      backdrop-filter: blur(10px);
-    }
-
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
-    }
-
-    .card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      padding: 20px 22px 18px;
-      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.20), transparent 55%),
-                  radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.18), transparent 55%),
-                  rgba(15, 23, 42, 0.94);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      backdrop-filter: blur(var(--blur));
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 18px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(59, 130, 246, 0.6);
-      background: linear-gradient(120deg, rgba(37, 99, 235, 0.15), rgba(56, 189, 248, 0.18));
-      color: #dbeafe;
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .stat strong {
-      font-size: 13px;
-      color: var(--text-main);
-    }
-
-    .table-wrapper {
-      margin-top: 10px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      border-spacing: 0;
-    }
-
-    thead {
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(30, 64, 175, 0.9));
-    }
-
-    th, td {
-      padding: 11px 14px;
-      text-align: left;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
-    }
-
-    th {
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-size: 11px;
-      color: #9ca3af;
-    }
-
-    tbody tr:nth-child(even) {
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    tbody tr:nth-child(odd) {
-      background: rgba(15, 23, 42, 0.92);
-    }
-
-    tbody tr:hover {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.18));
-      transition: background 160ms ease-out;
-    }
-
-    td.price {
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      color: #e5e7eb;
-      font-weight: 500;
-    }
-
-    td.year {
-      font-variant-numeric: tabular-nums;
-    }
-
-    td.badge-color {
-      font-size: 12px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: rgba(15, 23, 42, 0.9);
-      display: inline-block;
-    }
-
-    .car-main {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .car-model {
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .car-make {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .thumb {
-      width: 120px;
-      height: 70px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: radial-gradient(circle at top left, rgba(55, 65, 81, 0.9), rgba(15, 23, 42, 1));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .thumb.fallback {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    footer {
-      margin-top: 18px;
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      opacity: 0.85;
-    }
-
-    @media (max-width: 768px) {
-      .page {
-        margin-top: 20px;
-      }
-
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .card {
-        padding: 16px 14px 14px;
-      }
-
-      th, td {
-        padding: 9px 10px;
-      }
-
-      .thumb {
-        width: 96px;
-        height: 60px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GarageX - Catálogo Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0; padding: 32px 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #13193f 0%, #012b39 100%);
+    color: #e6eaf2;
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1200px;
+    margin: 0 auto 48px auto;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 3.6rem;
+    color: #70f3ff;
+    letter-spacing: 0.19em;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-shadow: 2px 6px 18px #081265, 0 1px 0 #69d0e1;
+  }
+  header p {
+    font-size: 1.2rem;
+    color: #d1d8ea;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(320px,1fr));
+    gap: 32px;
+  }
+  article.card {
+    background: linear-gradient(115deg, #292d5c 40%, #19336c 120%);
+    border-radius: 24px;
+    box-shadow: 0 12px 36px rgba(8,15,40,0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid #044d67;
+  }
+  article.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 48px rgba(18,219,226,0.23);
+  }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 5px solid #70f3ff;
+    background: #c8eefa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    // border-radius: 0 0 18px 18px;
+    transition: transform 0.3s;
+    box-shadow: 0 0 10px #104faa80;
+  }
+  article.card:hover .thumb img {
+    transform: scale(1.07);
+  }
+  .card-content {
+    padding: 28px 22px 22px 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap:18px;
+  }
+  .car-title {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 1px;
+    line-height: 1.1;
+  }
+  .car-subtitle {
+    font-size: 1.08rem;
+    font-weight: 300;
+    color: #70f3ff;
+    margin-bottom: 4px;
+    letter-spacing: 0.07em;
+    text-shadow: 0 1px 4px #012b39;
+  }
+  .car-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .car-info-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #18809d;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 14px;
+    letter-spacing: 0.06em;
+    box-shadow: 0 2px 6px #0bc6d4a8;
+    
+  }
+  .car-info-list li span.value {
+    background: linear-gradient(120deg, #13193f 0%, #063435 100%);
+    color: #ffffff;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 14px;
+    box-shadow: inset 0 1px 2px #0a234b;
+  }
+  .info-price {
+    background: linear-gradient(90deg,#005d92 60%,#41fcff 160%);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px #0ff0ffd0;
+    letter-spacing: 0.1em;
+    margin-top: auto;
+    text-align: center;
+  }
+  footer {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 0.98rem;
+    color: #aacbdb;
+    opacity:0.85;
+    text-shadow: 0 2px 4px #05779770;
+  }
+  @media (max-width: 800px) {
+    main {grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 18px;}
+    header h1 {font-size: 2.2rem;}
+    .card-content {padding:18px 10px;}
+  }
+</style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="brand">
-        <div class="brand-title">
-          <span class="logo-dot"></span>
-          GarageX
-        </div>
-        <div class="brand-sub">Catálogo de veículos cadastrados</div>
-      </div>
-    </header>
-
-    <main class="card">
-      <div class="card-header">
-        <div class="card-title">
-          Inventário de Carros
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><strong>Total de veículos:</strong> ${
-          modelos.length
-        }</div>
-        <div class="stat"><strong>Atualizado em:</strong> ${new Date().toLocaleString(
-          "pt-BR"
-        )}</div>
-      </div>
-
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Veículo</th>
-              <th>Ano</th>
-              <th>Cor</th>
-              <th>Preço (R$)</th>
-              <th>Foto</th>
-            </tr>
-          </thead>
-          <tbody>`;
+  <header>
+    <h1>garagex</h1>
+    <p>Catálogo Premium de Veículos Cadastrados</p>
+  </header>
+  <main>
+`;
 
   for (let i = 0; i < modelos.length; i++) {
     const precoFormatado = precos[i].toLocaleString("pt-BR", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
-
     const foto = fotos[i] ? fotos[i].trim() : "";
-
-    conteudo +=
-      `
-            <tr>
-              <td>
-                <div class="car-main">
-                  <span class="car-model">${modelos[i]}</span>
-                  <span class="car-make">${marcas[i]}</span>
-                </div>
-              </td>
-              <td class="year">${anos[i]}</td>
-              <td><span class="badge-color">${cores[i]}</span></td>
-              <td class="price">${precoFormatado}</td>
-              <td>
-                <div class="thumb ${foto ? "" : "fallback"}">` +
-      (foto ? `<img src="${foto}" alt="Foto do carro">` : `Sem imagem`) +
-      `</div>
-              </td>
-            </tr>`;
+    conteudo += `
+    <article class="card">
+      <div class="thumb">
+        ${
+          foto
+            ? `<img src="${foto}" alt="Foto do carro" />`
+            : `<div style="padding:40% 0; text-align:center; color:#70f3ff;">Sem imagem</div>`
+        }
+      </div>
+      <div class="card-content">
+        <div>
+          <div class="car-title">${modelos[i]}</div>
+          <div class="car-subtitle">${marcas[i]}</div>
+        </div>
+        <ul class="car-info-list">
+          <li><span class="label">Ano</span><span class="value">${
+            anos[i]
+          }</span></li>
+          <li><span class="label">Cor</span><span class="value">${
+            cores[i]
+          }</span></li>
+        </ul>
+        <div class="info-price">R$ ${precoFormatado}</div>
+      </div>
+    </article>
+    `;
   }
 
   conteudo += `
-          </tbody>
-        </table>
-      </div>
-    </main>
-
-    <footer>
-      <span>Projeto de Lógica de Programação - Prof. Edécio · Catálogo de Carros</span>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    Projeto de Lógica de Programação · Prof. Edécio · Catálogo de Carros
+  </footer>
 </body>
-</html>`;
+</html>
+`;
 
   fs.writeFileSync("carros.html", conteudo);
   const caminhoAbsoluto = path.resolve("carros.html");

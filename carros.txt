@@ -1,2 +1,3 @@
-Troller;T4;2018;Azul;150000;https://upload.wikimedia.org/wikipedia/commons/4/43/Sal%C3%A3o_do_Autom%C3%B3vel_2018_%2845890968591%29.jpg
+BMW;X6;2025;Preta;1298950;https://image.webmotors.com.br/_fotos/anunciousados/gigante/2025/202509/20250903/BMW-X6-4.4-V8-BITURBO-GASOLINA-M-COMPETITION-AUTOMATICO-wmimagem09593354718.jpg
 Mitsubishi;Triton Katana;2026;Preta;300000;https://image1.mobiauto.com.br/images/api/images/v1.0/433031472/transform/fl_progressive,f_webp,q_auto
+GWM;TANK 300;2025;Laranja;333000;https://cdn.autopapo.com.br/box/uploads/2025/01/28180719/gwm-tank-300-laranja-frente-fazendo-curva-em-estrada-de-terra-1536x1024.jpg
