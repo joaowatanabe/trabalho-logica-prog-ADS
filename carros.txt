@@ -1,0 +1,2 @@
+Troller;T4;2018;Azul;150000;https://upload.wikimedia.org/wikipedia/commons/4/43/Sal%C3%A3o_do_Autom%C3%B3vel_2018_%2845890968591%29.jpg
+Mitsubishi;Triton Katana;2026;Preta;300000;https://image1.mobiauto.com.br/images/api/images/v1.0/433031472/transform/fl_progressive,f_webp,q_auto
